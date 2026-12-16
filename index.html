@@ -1,249 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Brolin Ouma | Capstone Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUMA BROLIN. | Capstone Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
 
-    <header>
-        <div class="logo">
-            BROLIN OUMA<span>.</span>
-        </div>
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="#profile" class="brand-logo">OUMA BROLIN.</a>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#profile">Profile</a>
-            <a href="#story">My Story</a>
-            <a href="#innovation">Innovation</a>
-            <a href="#culture">Culture</a>
-            <a href="#society">Society</a>
-        </nav>
-    </header>
-<section id="home" class="hero">
-
-    <div class="hero-content">
-
-        <p class="hero-label">IGS 4202 • CAPSTONE PORTFOLIO</p>
-
-        <h1>
-            Brolin<br>
-            <span>Ouma.</span>
-        </h1>
-
-        <h2>
-            Information Technology Student
-        </h2>
-
-        <p class="hero-description">
-            Exploring technology, innovation, communication and the
-            human experiences behind the systems we build.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#profile" class="primary-button">
-                Explore My Journey
-            </a>
-
-            <a href="#innovation" class="secondary-button">
-                View My Work
-            </a>
-        </div>
-
+      <ul class="nav-menu">
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#resumes" class="active">Resumes &amp; Bio</a></li>
+        <li><a href="#innovation">Innovation</a></li>
+        <li><a href="#culture">Culture &amp; Society</a></li>
+        <li><a href="#connect">Connect</a></li>
+      </ul>
     </div>
+  </header>
 
-    <div class="hero-side">
+  <main class="main-container">
 
-        <div class="hero-card">
-            <p>DEKUT</p>
-            <h3>Information<br>Technology</h3>
-            <span>Capstone Project • 2026</span>
+    <!-- Profile Section -->
+    <section id="profile">
+      <div class="profile-card">
+        <div class="profile-info">
+          <span class="profile-badge">Dedan Kimathi University of Technology (DeKUT) • BSc. Information Technology</span>
+          <h1>Ouma Brolin</h1>
+          <p class="profile-meta">Nyeri, Kenya &nbsp;|&nbsp; +254 713 956 256 &nbsp;|&nbsp; brolinleyton85@gmail.com &nbsp;|&nbsp; Reg. No: C025-01-0651</p>
+          <p class="profile-bio">
+            Enthusiastic Information Technology student with hands-on experience in IT support, web design, and computer networking, with a growing interest in how technology, digital marketing, and content creation converge to shape modern communication.
+          </p>
+        </div>
+        <div class="profile-actions">
+          <a href="#resumes" class="btn-green">View Resumes</a>
+          <a href="#connect" class="btn-outline">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resumes Section (Exact 3-Column Card Layout from Screenshot) -->
+    <section id="resumes">
+      <div class="resumes-grid">
+
+        <!-- Card 1: English Resume -->
+        <div class="resume-card">
+          <div class="resume-card-top">
+            <div class="resume-title-wrap">
+              <svg class="pdf-icon" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#DC2626"/>
+                <text x="12" y="15" text-anchor="middle" fill="#FFFFFF" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PDF</text>
+              </svg>
+              <span class="resume-card-title">English Resume</span>
+            </div>
+            <button type="button" class="btn-fullscreen" onclick="openFullScreen('english', 'English Resume — Ouma Brolin')">Full Screen</button>
+          </div>
+          <div class="pdf-embed-wrapper">
+            <iframe id="iframe-english" class="pdf-embed-frame" src="ouma_brolin_cv_english.pdf" title="English Resume"></iframe>
+          </div>
         </div>
 
+        <!-- Card 2: Kiswahili Resume -->
+        <div class="resume-card">
+          <div class="resume-card-top">
+            <div class="resume-title-wrap">
+              <svg class="pdf-icon" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#DC2626"/>
+                <text x="12" y="15" text-anchor="middle" fill="#FFFFFF" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PDF</text>
+              </svg>
+              <span class="resume-card-title">Kiswahili Resume</span>
+            </div>
+            <button type="button" class="btn-fullscreen" onclick="openFullScreen('kiswahili', 'Kiswahili Resume — Ouma Brolin')">Full Screen</button>
+          </div>
+          <div class="pdf-embed-wrapper">
+            <iframe id="iframe-kiswahili" class="pdf-embed-frame" src="ouma_brolin_cv_kiswahili.pdf" title="Kiswahili Resume"></iframe>
+          </div>
+        </div>
+
+        <!-- Card 3: Indigenous Resume (Dholuo) -->
+        <div class="resume-card">
+          <div class="resume-card-top">
+            <div class="resume-title-wrap">
+              <svg class="pdf-icon" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#DC2626"/>
+                <text x="12" y="15" text-anchor="middle" fill="#FFFFFF" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PDF</text>
+              </svg>
+              <span class="resume-card-title">Indigenous Resume</span>
+            </div>
+            <button type="button" class="btn-fullscreen" onclick="openFullScreen('dholuo', 'Indigenous Resume (Dholuo) — Ouma Brolin')">Full Screen</button>
+          </div>
+          <div class="pdf-embed-wrapper">
+            <iframe id="iframe-dholuo" class="pdf-embed-frame" src="ouma_brolin_cv_dholuo.pdf" title="Indigenous Resume"></iframe>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Autobiographical Essay & Presentation Overview -->
+      <div class="two-col-grid" style="margin-top: 2rem;">
+        <div class="clean-card">
+          <h3>Autobiographical Essay (26 Pages)</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">
+            <em>“From Lakeside Horizons to Digital Systems: A Journey in Information Technology, Critical Inquiry, and Purposeful Communication.”</em>
+          </p>
+          <ul class="chapter-list">
+            <li><span>Chapter 1: Foundations &amp; Cultural Identity</span><span>pp. 1–5</span></li>
+            <li><span>Chapter 2: Academic Growth at Onjiko High School</span><span>pp. 6–10</span></li>
+            <li><span>Chapter 3: Information Technology Training at DeKUT</span><span>pp. 11–16</span></li>
+            <li><span>Chapter 4: Smart Matatu Fare &amp; Waste Management Systems</span><span>pp. 17–21</span></li>
+            <li><span>Chapter 5: Digital Marketing, Content &amp; Career Vision</span><span>pp. 22–26</span></li>
+          </ul>
+        </div>
+
+        <div class="clean-card">
+          <h3>Academic Systems &amp; Certifications</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:0.75rem;">
+            Core technical milestones completed during undergraduate studies at Dedan Kimathi University of Technology:
+          </p>
+          <ul class="chapter-list">
+            <li><span><strong>Smart Matatu Fare Collection System</strong> — RBAC &amp; UI/UX Control Design</span><span>DeKUT</span></li>
+            <li><span><strong>Waste Management System</strong> — 4-Member Team (HTML &amp; CSS)</span><span>DeKUT</span></li>
+            <li><span><strong>Cisco Network Basics</strong> — Networking Certification</span><span>Certified</span></li>
+            <li><span><strong>Operating Systems Basics</strong> — Systems Administration</span><span>Certified</span></li>
+            <li><span><strong>Basic Linux Commands and Essentials</strong> — Linux CLI</span><span>Certified</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Innovation Section -->
+    <section id="innovation">
+      <div class="section-header">
+        <h2>Innovation &amp; Thematic Video Seminars</h2>
+        <p>20-minute seminar presentations with trilingual abstracts in English, Kiswahili, and Dholuo</p>
+      </div>
+
+      <div class="three-col-grid" id="culture">
+        <div class="clean-card">
+          <h3>1. Invention &amp; Innovation in IT</h3>
+          <p style="font-size:0.82rem; color:var(--accent-green); font-weight:600;">Smart Matatu Fare Collection &amp; Revenue Verification</p>
+          <div class="lang-pills">
+            <button type="button" class="lang-pill active" onclick="setAbstract(1, 'en', this)">English</button>
+            <button type="button" class="lang-pill" onclick="setAbstract(1, 'sw', this)">Kiswahili</button>
+            <button type="button" class="lang-pill" onclick="setAbstract(1, 'luo', this)">Dholuo</button>
+          </div>
+          <p id="sem-text-1" style="font-size:0.88rem; color:var(--text-secondary);"></p>
+        </div>
+
+        <div class="clean-card">
+          <h3>2. African Culture &amp; Gender Awareness</h3>
+          <p style="font-size:0.82rem; color:var(--accent-green); font-weight:600;">Communal Stewardship (Riwruok) &amp; Inclusive Tech</p>
+          <div class="lang-pills">
+            <button type="button" class="lang-pill active" onclick="setAbstract(2, 'en', this)">English</button>
+            <button type="button" class="lang-pill" onclick="setAbstract(2, 'sw', this)">Kiswahili</button>
+            <button type="button" class="lang-pill" onclick="setAbstract(2, 'luo', this)">Dholuo</button>
+          </div>
+          <p id="sem-text-2" style="font-size:0.88rem; color:var(--text-secondary);"></p>
+        </div>
+
+        <div class="clean-card">
+          <h3>3. Modern Societal Challenges</h3>
+          <p style="font-size:0.82rem; color:var(--accent-green); font-weight:600;">Urban Waste Tracking &amp; Youth Digital Skills</p>
+          <div class="lang-pills">
+            <button type="button" class="lang-pill active" onclick="setAbstract(3, 'en', this)">English</button>
+            <button type="button" class="lang-pill" onclick="setAbstract(3, 'sw', this)">Kiswahili</button>
+            <button type="button" class="lang-pill" onclick="setAbstract(3, 'luo', this)">Dholuo</button>
+          </div>
+          <p id="sem-text-3" style="font-size:0.88rem; color:var(--text-secondary);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect Section (5 Online Accounts) -->
+    <section id="connect">
+      <div class="section-header">
+        <h2>Connect &amp; Online Presence</h2>
+        <p>Verified professional accounts supporting IT, digital marketing, and content creation</p>
+      </div>
+
+      <div class="connect-grid">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="connect-card">
+          <div class="connect-platform">LinkedIn</div>
+          <div class="connect-handle">linkedin.com/in/ouma-brolin</div>
+          <div class="connect-desc">Academic credentials, CV archive, and IT career network.</div>
+        </a>
+        <a href="https://medium.com" target="_blank" rel="noopener" class="connect-card">
+          <div class="connect-platform">Technical Blog</div>
+          <div class="connect-handle">oumabrolin-it.medium.com</div>
+          <div class="connect-desc">Articles on web design, networking, and digital communication.</div>
+        </a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" class="connect-card">
+          <div class="connect-platform">YouTube Vlog</div>
+          <div class="connect-handle">@OumaBrolinTech</div>
+          <div class="connect-desc">20-minute Capstone seminar presentations and project walkthroughs.</div>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener" class="connect-card">
+          <div class="connect-platform">X (Twitter)</div>
+          <div class="connect-handle">@OumaBrolin_KE</div>
+          <div class="connect-desc">Kenyan ICT innovation threads and digital community engagement.</div>
+        </a>
+        <a href="https://wa.me/254713956256" target="_blank" rel="noopener" class="connect-card">
+          <div class="connect-platform">WhatsApp Business</div>
+          <div class="connect-handle">+254 713 956 256</div>
+          <div class="connect-desc">Direct consultation for IT support, web design, and content.</div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full Screen PDF Modal -->
+  <div class="fs-modal" id="fs-modal" role="dialog" aria-modal="true" aria-labelledby="fs-title">
+    <div class="fs-modal-box">
+      <div class="fs-modal-header">
+        <span id="fs-title" style="font-weight:600; font-size:0.95rem;">Resume Preview</span>
+        <button type="button" class="fs-modal-close" onclick="closeFullScreen()">Close ✕</button>
+      </div>
+      <iframe id="fs-iframe" class="fs-modal-iframe" src="" title="Full Screen Resume"></iframe>
     </div>
+  </div>
 
-</section>
+  <footer>
+    © 2026 OUMA BROLIN (C025-01-0651) • Dedan Kimathi University of Technology
+  </footer>
 
-<section id="profile" class="profile-section">
-
-    <div class="profile-container">
-
-        <div class="section-heading">
-
-            <p class="section-label">
-                01 / PROFESSIONAL PROFILE
-            </p>
-
-            <h2>
-                More than a student.
-                <span>A work in progress.</span>
-            </h2>
-
-            <p class="section-intro">
-                A professional snapshot of Brolin Ouma — an Information
-                Technology student developing practical skills through
-                technology, innovation, communication and real-world projects.
-            </p>
-
-        </div>
-
-        <div class="profile-content">
-
-            <div class="profile-about">
-
-                <p class="small-label">
-                    WHO I AM
-                </p>
-
-                <h3>
-                    Learning by building.
-                </h3>
-
-                <p>
-                    I am Brolin Ouma, an Information Technology student
-                    at Dedan Kimathi University of Technology.
-                </p>
-
-                <p>
-                    My academic journey has exposed me to software
-                    development, human-computer interaction, Internet
-                    of Things, distributed systems, accessibility and
-                    practical system development.
-                </p>
-
-                <p>
-                    This portfolio brings together my academic work,
-                    technical projects, communication skills and
-                    professional development.
-                </p>
-
-            </div>
-
-
-            <div class="profile-skills">
-
-                <p class="small-label">
-                    AREAS OF DEVELOPMENT
-                </p>
-
-                <div class="skill-list">
-
-                    <span>Web Development</span>
-                    <span>Problem Solving</span>
-                    <span>HCI & UX</span>
-                    <span>IoT</span>
-                    <span>Distributed Systems</span>
-                    <span>Accessibility</span>
-                    <span>Research</span>
-                    <span>Digital Communication</span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="resume-area">
-
-            <div class="resume-heading">
-
-                <p class="small-label">
-                    MY RESUMES
-                </p>
-
-                <h3>
-                    One professional identity,
-                    three languages.
-                </h3>
-
-                <p>
-                    The Capstone portfolio includes my professional
-                    profile in English, Kiswahili and an indigenous
-                    African language.
-                </p>
-
-            </div>
-
-
-            <div class="resume-grid">
-
-                <!-- ENGLISH -->
-
-                <div class="resume-card">
-
-                    <div class="resume-number">
-                        01
-                    </div>
-
-                    <h4>
-                        English Resume
-                    </h4>
-
-                    <p>
-                        My primary professional resume containing
-                        education, skills, projects and experience.
-                    </p>
-
-                    <a href="#" class="resume-link">
-                        View Resume →
-                    </a>
-
-                </div>
-
-                <div class="resume-card">
-
-                    <div class="resume-number">
-                        02
-                    </div>
-
-                    <h4>
-                        Kiswahili Resume
-                    </h4>
-
-                    <p>
-                        A Kiswahili presentation of my professional
-                        background and experience.
-                    </p>
-
-                    <a href="#" class="resume-link">
-                        View Resume →
-                    </a>
-
-                </div>
-
-                <div class="resume-card">
-
-                    <div class="resume-number">
-                        03
-                    </div>
-
-                    <h4>
-                        Indigenous Language Resume
-                    </h4>
-
-                    <p>
-                        My professional profile presented in an
-                        indigenous African language.
-                    </p>
-
-                    <a href="#" class="resume-link">
-                        View Resume →
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
+  <script src="script.js"></script>
 </body>
-
 </html>

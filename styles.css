@@ -1,0 +1,465 @@
+
+:root {
+  --bg-hero: #f6f7f9;
+  --bg-page: #f2f3f5;
+  --bg-card: #ffffff;
+  --text-dark: #182230;
+  --text-body: #4b5563;
+  --text-muted: #6b7280;
+  --accent-emerald: #17a582;
+  --accent-emerald-dark: #118266;
+  --accent-pill-bg: #e3f5ef;
+  --border-light: #e5e7eb;
+  --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-page);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Top Navigation Bar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(246, 247, 249, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #eceef2;
+}
+
+.navbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #1e293b;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #4b5563;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-emerald);
+}
+
+/* ---------- Centered Hero Section (Matches Reference Screenshot) ---------- */
+.hero-section {
+  background-color: var(--bg-hero);
+  border-bottom: 1px solid #e5e7eb;
+  padding: 6.5rem 2rem 7rem;
+  text-align: center;
+}
+
+.hero-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.course-pill {
+  display: inline-block;
+  background-color: var(--accent-pill-bg);
+  color: var(--accent-emerald-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.32rem 0.95rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-headline {
+  font-size: clamp(2.6rem, 5vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #182230;
+  margin-bottom: 1.5rem;
+}
+
+.hero-headline .highlight {
+  color: var(--accent-emerald);
+}
+
+.hero-subtext {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #525f72;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero-meta-strip {
+  margin-top: 1.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* ---------- Shared Section Container ---------- */
+.section-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 3.5rem 2.5rem;
+}
+
+.section-divider {
+  border-bottom: 1px solid #e2e5ea;
+}
+
+.section-title-block {
+  margin-bottom: 2rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-emerald-dark);
+  margin-bottom: 0.35rem;
+}
+
+.section-title-block h2 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #182230;
+}
+
+.section-title-block p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ---------- 3-Column Resume Viewer Cards (Matches Screenshot 1) ---------- */
+.resumes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.resume-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 1.15rem 1.2rem 1.25rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.95rem;
+}
+
+.resume-card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.pdf-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn-fullscreen {
+  background-color: #128267;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-fullscreen:hover {
+  background-color: #0e6953;
+}
+
+.pdf-viewer-box {
+  width: 100%;
+  height: 520px;
+  background-color: #323639;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+}
+
+.pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ---------- Autobiography & Capstone Cards ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 1.65rem;
+  box-shadow: var(--shadow-card);
+}
+
+.card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #182230;
+  margin-bottom: 0.45rem;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-emerald-dark);
+  background-color: var(--accent-pill-bg);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.clean-list {
+  list-style: none;
+  margin-top: 0.85rem;
+}
+
+.clean-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #f1f3f5;
+  font-size: 0.88rem;
+  color: var(--text-body);
+}
+
+.clean-list li:last-child {
+  border-bottom: none;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.85rem 0;
+}
+
+.lang-btn {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background-color: #f9fafb;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background-color: #128267;
+  border-color: #128267;
+  color: #ffffff;
+}
+
+/* Connect Grid */
+.connect-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.1rem;
+}
+
+.connect-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 1.2rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.connect-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-emerald);
+}
+
+.connect-item h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #182230;
+  margin-bottom: 0.25rem;
+}
+
+.connect-handle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #128267;
+  margin-bottom: 0.45rem;
+  word-break: break-all;
+}
+
+.connect-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Full Screen Modal ---------- */
+.fs-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: rgba(15, 23, 42, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.fs-modal.open {
+  display: flex;
+}
+
+.fs-modal-dialog {
+  width: 95vw;
+  max-width: 1140px;
+  height: 92vh;
+  background-color: #323639;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.fs-modal-bar {
+  background-color: #1e293b;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fs-close-btn {
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fs-modal-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: #ffffff;
+}
+
+footer {
+  text-align: center;
+  padding: 2.25rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid #e2e5ea;
+  background-color: var(--bg-hero);
+}
+
+@media (max-width: 1024px) {
+  .resumes-grid,
+  .two-col,
+  .three-col {
+    grid-template-columns: 1fr;
+  }
+
+  .connect-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-inner,
+  .section-wrap {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+    font-size: 0.84rem;
+  }
+
+  .hero-section {
+    padding: 4.5rem 1.25rem 5rem;
+  }
+
+  .connect-grid {
+    grid-template-columns: 1fr;
+  }
+}
