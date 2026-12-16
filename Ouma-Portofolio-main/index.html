@@ -1,624 +1,355 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Brolin Ouma | Capstone Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>OUMA BROLIN | Capstone Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#161b22',     /* Deep Charcoal Surface */
+                        secondary: '#10b981',   /* Emerald Accent */
+                        accentGold: '#f59e0b',  /* Warm Amber Highlight */
+                        darkBg: '#0d1117'       /* Obsidian Canvas */
+                    }
+                }
+            }
+        }
+    </script>
 </head>
+<body class="bg-darkBg text-slate-300 font-sans antialiased">
 
-<body>
-
-<header>
-    <div class="logo">
-        BROLIN OUMA<span>.</span>
-    </div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#profile">Profile</a>
-        <a href="#story">My Story</a>
-        <a href="#innovation">Innovation</a>
-        <a href="#culture">Culture</a>
-        <a href="#society">Society</a>
-       <a href="#contact">Connect</a>
+    <!-- Navigation -->
+    <nav class="bg-primary/95 backdrop-blur border-b border-slate-800 fixed w-full z-20 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-display text-white font-bold text-xl tracking-wider">
+                    OUMA BROLIN<span class="text-secondary">.</span>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="#profile" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Profile</a>
+                    <a href="#resumes" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Resumes &amp; Bio</a>
+                    <a href="#innovation" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Innovation</a>
+                    <a href="#culture-society" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Culture &amp; Society</a>
+                    <a href="#socials" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Online Presence</a>
+                </div>
+            </div>
+        </div>
     </nav>
-</header>
 
+    <!-- Header Section with Editable Profile Picture -->
+    <section id="profile" class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-slate-800">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+            <div class="md:w-2/3 text-center md:text-left">
+                <span class="inline-block text-xs font-semibold uppercase tracking-widest text-secondary bg-emerald-950/70 border border-emerald-800/60 px-3 py-1 rounded-full mb-4">
+                    Dedan Kimathi University of Technology • Reg. No: <C025-01-0681/2023>
+                </span>
+                <h1 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4 leading-tight">
+                    IGS 4202: Capstone <span class="text-secondary">Portfolio</span>
+                </h1>
+                <p class="text-lg text-slate-400 mb-5 leading-relaxed">
+                    BSc Information Technology, Dedan Kimathi University of Technology. This multimedia self-portrait encompasses an autobiographical assessment, technical innovation in public transit accountability (<span class="text-white font-semibold">Smart Matatu Fare Collection &amp; Revenue Verification System</span>), and comprehensive analyses of African culture (<span class="text-white font-semibold">Riwruok</span> &amp; Gender Awareness) and modern societal challenges.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-slate-400">
+                    <span><i class="fa-solid fa-location-dot text-secondary mr-1.5"></i> Nyeri, Kenya</span>
+                    <span><i class="fa-solid fa-phone text-secondary mr-1.5"></i> +254 713 956 256</span>
+                    <span><i class="fa-solid fa-envelope text-secondary mr-1.5"></i> brolinleighton651@gmail.com</span>
+                </div>
+            </div>
 
+            <!-- Interactive Profile Picture Uploader / Switcher -->
+            <div class="md:w-1/3 flex flex-col items-center">
+                <div class="relative group">
+                    <div class="w-48 h-48 rounded-full p-1 bg-gradient-to-tr from-secondary to-accentGold shadow-2xl">
+                        <img id="profile-avatar"
+                             src="public/images/profile.jpg"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23161b22%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2264%22 font-weight=%22bold%22 fill=%22%2310b981%22>OB</text></svg>';"
+                             alt="Ouma Brolin Profile Photo"
+                             class="w-full h-full object-cover rounded-full bg-primary">
+                    </div>
 
-<section id="home" class="hero">
+                    <label for="avatar-upload"
+                           class="absolute bottom-2 right-2 bg-secondary hover:bg-emerald-400 text-darkBg font-bold w-10 h-10 rounded-full flex items-center justify-center shadow-lg cursor-pointer transition"
+                           title="Change Profile Picture">
+                        <i class="fa-solid fa-camera"></i>
+                    </label>
+                    <input type="file" id="avatar-upload" accept="image/*" class="hidden">
+                </div>
 
-    <div class="hero-content">
+                <div class="mt-3 text-center">
+                    <p class="font-display text-white font-bold text-lg">Ouma Brolin</p>
+                    <label for="avatar-upload" class="text-xs text-secondary hover:underline cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square mr-1"></i> Change Profile Photo
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <p class="hero-label">IGS 4202 • CAPSTONE PORTFOLIO</p>
+    <!-- Section 1: Resumes & Autobiography -->
+    <section id="resumes" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">
+            I. Professional Identity &amp; Autobiography
+        </h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+            <!-- English Resume Preview -->
+            <div class="bg-primary p-4 rounded-xl border border-slate-800 flex flex-col h-[500px] shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-file-pdf text-rose-400 mr-2"></i> English Resume</h3>
+                    <a href="ouma_brolin_cv_english.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-secondary hover:text-darkBg font-semibold text-white px-3 py-1 rounded transition">Full Screen</a>
+                </div>
+                <object data="ouma_brolin_cv_english.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full p-4 text-center">
+                        <i class="fa-solid fa-file-pdf text-4xl text-slate-600 mb-2"></i>
+                        <p class="text-sm text-slate-400">Preview not supported.</p>
+                        <a href="ouma_brolin_cv_english.pdf" class="mt-2 text-secondary hover:underline text-sm font-bold">Open Document</a>
+                    </div>
+                </object>
+            </div>
 
-        <h1>
-            Brolin<br>
-            <span>Ouma.</span>
-        </h1>
+            <!-- Kiswahili Resume Preview -->
+            <div class="bg-primary p-4 rounded-xl border border-slate-800 flex flex-col h-[500px] shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-file-pdf text-rose-400 mr-2"></i> Kiswahili Resume</h3>
+                    <a href="ouma_brolin_cv_kiswahili.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-secondary hover:text-darkBg font-semibold text-white px-3 py-1 rounded transition">Full Screen</a>
+                </div>
+                <object data="ouma_brolin_cv_kiswahili.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full p-4 text-center">
+                        <i class="fa-solid fa-file-pdf text-4xl text-slate-600 mb-2"></i>
+                        <p class="text-sm text-slate-400">Preview not supported.</p>
+                        <a href="ouma_brolin_cv_kiswahili.pdf" class="mt-2 text-secondary hover:underline text-sm font-bold">Open Document</a>
+                    </div>
+                </object>
+            </div>
 
-        <h2>Information Technology Student</h2>
-
-        <p class="hero-description">
-            Technology, creativity and real-world experiences.
-            An exploration of my academic journey, projects,
-            culture and professional development.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#profile" class="primary-button">
-                View Profile
-            </a>
-
-            <a href="#innovation" class="secondary-button">
-                Explore Projects
-            </a>
+            <!-- Indigenous Resume Preview (Dholuo) -->
+            <div class="bg-primary p-4 rounded-xl border border-slate-800 flex flex-col h-[500px] shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-file-pdf text-rose-400 mr-2"></i> Dholuo Resume</h3>
+                    <a href="ouma_brolin_cv_dholuo.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-secondary hover:text-darkBg font-semibold text-white px-3 py-1 rounded transition">Full Screen</a>
+                </div>
+                <object data="ouma_brolin_cv_dholuo.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full p-4 text-center">
+                        <i class="fa-solid fa-file-pdf text-4xl text-slate-600 mb-2"></i>
+                        <p class="text-sm text-slate-400">Preview not supported.</p>
+                        <a href="ouma_brolin_cv_dholuo.pdf" class="mt-2 text-secondary hover:underline text-sm font-bold">Open Document</a>
+                    </div>
+                </object>
+            </div>
         </div>
 
-    </div>
-
-    <div class="hero-side">
-
-        <div class="hero-card">
-            <p>DEKUT</p>
-            <h3>Information<br>Technology</h3>
-            <span>IGS 4202 • 2026</span>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <!-- Essay Preview -->
+            <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl flex flex-col h-[600px]">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-display text-xl font-bold text-white">Autobiographical Essay (20–30 Pages)</h3>
+                    <a href="public/essays/Ouma_Brolin_Autobiography.pdf" target="_blank" class="text-sm bg-secondary text-darkBg font-bold px-3 py-1 rounded hover:bg-emerald-400 transition">View Full PDF</a>
+                </div>
+                <object data="public/essays/Ouma_Brolin_Autobiography.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full text-center p-6">
+                        <p class="text-slate-400 mb-2">Upload <code class="text-secondary">Ouma_Brolin_Autobiography.pdf</code> to <code class="text-slate-300">public/essays/</code> to preview inline.</p>
+                        <a href="public/essays/Ouma_Brolin_Autobiography.pdf" class="text-secondary hover:underline font-bold">Open Essay</a>
+                    </div>
+                </object>
+            </div>
+            
+            <!-- Presentation Preview -->
+            <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl flex flex-col h-[600px]">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-display text-xl font-bold text-white">Autobiography Presentation</h3>
+                    <a href="public/presentations/Autobiography_Presentation.pdf" target="_blank" class="text-sm bg-secondary text-darkBg font-bold px-3 py-1 rounded hover:bg-emerald-400 transition">View Full PDF</a>
+                </div>
+                <object data="public/presentations/Autobiography_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full text-center p-6">
+                        <p class="text-slate-400 mb-2">Upload <code class="text-secondary">Autobiography_Presentation.pdf</code> to <code class="text-slate-300">public/presentations/</code> to preview inline.</p>
+                        <a href="public/presentations/Autobiography_Presentation.pdf" class="text-secondary hover:underline font-bold">Open Slides</a>
+                    </div>
+                </object>
+            </div>
         </div>
+    </section>
 
-    </div>
-
-</section>
-
-
-
-
-<section id="profile" class="profile-section">
-
-    <div class="profile-container">
-
-        <div class="section-heading">
-
-            <p class="section-label">
-                01 / PROFESSIONAL PROFILE
-            </p>
-
-            <h2>
-                Brolin Ouma
-                <span>Information Technology</span>
+    <!-- Section 2: Invention / Innovation -->
+    <section id="innovation" class="py-16 bg-primary border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-display text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">
+                II. IT Innovation: Smart Matatu Fare &amp; Revenue System
             </h2>
-
-            <p class="section-intro">
-                Information Technology student at Dedan Kimathi
-                University of Technology, interested in software
-                development, digital solutions and technology
-                that addresses practical challenges.
-            </p>
-
-        </div>
-
-        <div class="profile-content">
-
-            <div class="profile-about">
-
-                <p class="small-label">ACADEMIC BACKGROUND</p>
-
-                <p>
-                    Currently pursuing a Bachelor of Science in
-                    Information Technology at Dedan Kimathi
-                    University of Technology.
-                </p>
-
-                <p>
-                    My academic experience covers programming,
-                    web development, database systems,
-                    distributed systems, human-computer
-                    interaction and information systems.
-                </p>
-
-                <p>
-                    I apply these skills through practical
-                    projects, research and collaborative work.
-                </p>
-
-            </div>
-
-            <div class="profile-skills">
-
-                <p class="small-label">TECHNICAL COMPETENCIES</p>
-
-                <div class="skill-list">
-
-                    <span>HTML & CSS</span>
-                    <span>JavaScript</span>
-                    <span>Node.js</span>
-                    <span>Express.js</span>
-                    <span>SQLite</span>
-                    <span>UI/UX</span>
-                    <span>Database Management</span>
-                    <span>System Development</span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-
-        <div class="resume-area">
-
-            <div class="resume-heading">
-
-                <p class="small-label">CURRICULUM VITAE</p>
-
-                <h3>My Professional Profiles</h3>
-
-                <p>
-                    Professional profiles presented in
-                    English, Kiswahili and an indigenous
-                    African language.
-                </p>
-
-            </div>
-
-            <div class="resume-grid">
-
-                <div class="resume-card">
-
-                    <div class="resume-number">01</div>
-
-                    <h4>English</h4>
-
-                    <p>
-                        Academic background, technical
-                        competencies, projects and experience.
-                    </p>
-
-                    <a href="#" class="resume-link">
-                        View CV →
-                    </a>
-
-                </div>
-
-                <div class="resume-card">
-
-                    <div class="resume-number">02</div>
-
-                    <h4>Kiswahili</h4>
-
-                    <p>
-                        My professional profile presented
-                        in Kiswahili.
-                    </p>
-
-                    <a href="#" class="resume-link">
-                        View CV →
-                    </a>
-
-                </div>
-
-                <div class="resume-card">
-
-                    <div class="resume-number">03</div>
-
-                    <h4>Indigenous Language</h4>
-
-                    <p>
-                        My professional profile presented
-                        in an indigenous African language.
-                    </p>
-
-                    <a href="#" class="resume-link">
-                        View CV →
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<section id="story" class="story-section">
-
-    <div class="story-container">
-
-            <p class="section-label">02 / MY STORY</p>
-
-            <h2>
-                <span>My journey.</span>
-            </h2>
-
-        </div>
-
-   <p>My personal journey and experiences that have shaped my approach to technology and innovation.
-    Through academics, projects and cultural exploration, I have developed a perspective that values practical solutions, inclusivity and the impact of technology on society.
-   </p>
-   <div class="story-highlights">
-    <div class="story-card">
-        <h3>Academic Growth</h3>
-        <p>
-            My academic journey in Information Technology has provided me with a strong foundation in programming, web development, and system design. I have gained practical experience through coursework and projects that have honed my technical skills.</p>
-    <div class="story-tags">
-        <span class="tag">Programming</span>
-        <span class="tag">Web Development</span>
-        <span class="tag">System Design</span>
-    </div>
-    </div>
-    <div class="story-card">
-        <h3>Project Experience</h3>
-        <p>
-            Through various projects, I have applied my technical knowledge to real-world problems. These experiences have allowed me to develop practical solutions, collaborate with peers, and understand the importance of user-centered design in technology development.</p>
-    <div class="story-tags">
-        <span class="tag">Problem Solving</span>
-        <span class="tag">Collaboration</span>
-        <span class="tag">User-Centered Design</span>
-    </div>
-    </div>
-    <div class="story-card">
-        <h3>Creativity</h3>
-        <p>
-            Creativity has been a driving force in my approach to technology. I strive to think outside the box and explore innovative solutions that address societal challenges. My creative mindset allows me to envision new possibilities and contribute to the advancement of technology.</p>
-
-<div class="story-tags">
-        <span class="tag">Content Creation</span>
-        <span class="tag">Innovation</span>
-        <span class="tag">Digital Media</span>
-    </div>
-
-</div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-<section id="innovation" class="innovation-section">
-    <div class="innovation-container">
-
-        <p class="section-label">03 / INNOVATION & TECHNOLOGY</p>
-
-        <h2>Building solutions for real-world challenges.</h2>
-
-        <p class="innovation-intro">
-            My interest in innovation is reflected in the systems
-            I build and the practical problems I explore through
-            technology.
-        </p>
-
-        <div class="featured-project">
-
-            <div class="project-heading">
-                <p class="project-category">FEATURED PROJECT</p>
-                <h3>Smart Matatu System</h3>
-                <p class="project-subtitle">
-                    Matatu Fare Management & Revenue Verification
-                </p>
-            </div>
-
-            <div class="project-description">
-                <h4>Project Overview</h4>
-                <p>
-                    Smart Matatu is a web-based prototype focused on
-                    improving fare recording, transaction tracking
-                    and revenue accountability in public transport.
-                    It explores how digital tools can help address
-                    fare discrepancies and improve the reliability
-                    of transport payment records.
-                </p>
-            </div>
-
-            <div class="project-details">
-
-                <div class="project-detail">
-                    <h4>The Challenge</h4>
-                    <p>
-                        Fare discrepancies, possible cash leakage
-                        and unreliable payment records can make
-                        revenue verification difficult.
-                    </p>
-                </div>
-
-                <div class="project-detail">
-                    <h4>What the Prototype Does</h4>
-                    <p>
-                        Records transactions, validates fare entries
-                        and presents transaction and revenue
-                        information through a dashboard.
-                    </p>
-                </div>
-
-                <div class="project-detail">
-                    <h4>Development Focus</h4>
-                    <p>
-                        Building the frontend, connecting an Express
-                        backend, managing transaction data and
-                        developing access controls.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="project-tech">
-                <h4>Technologies</h4>
-
-                <div class="tech-list">
-                    <span class="tech-tag">HTML</span>
-                    <span class="tech-tag">CSS</span>
-                    <span class="tech-tag">JavaScript</span>
-                    <span class="tech-tag">Node.js</span>
-                    <span class="tech-tag">Express.js</span>
-                    <span class="tech-tag">SQLite</span>
-                </div>
-            </div>
-
-            <div class="project-status">
-                <span class="status-dot"></span>
-                <span>Prototype under development</span>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section id="culture" class="culture-section">
-    <div class="culture-container">
-
-        <p class="section-label">04 / CULTURE & TECHNOLOGY</p>
-
-        <h2>Culture, identity and the digital world.</h2>
-
-        <p class="culture-intro">
-            Culture shapes how people communicate, share knowledge
-            and understand the world. Technology has become part
-            of that exchange, creating new ways to express,
-            preserve and experience culture.
-        </p>
-
-        <div class="culture-content">
-
-            <div class="culture-feature">
-                <p class="culture-label">CULTURAL EXPRESSION</p>
-
-                <h3>Culture in a connected world</h3>
-
-                <p>
-                    Digital platforms allow people to share stories,
-                    language, music, art and everyday experiences
-                    beyond their immediate communities. They also
-                    influence how culture is represented and how
-                    people connect with one another.
-                </p>
-            </div>
-
-            <div class="culture-cards">
-
-                <div class="culture-card">
-                    <h3>Language & Identity</h3>
-                    <p>
-                        Digital communication can help people
-                        share languages and cultural knowledge,
-                        while raising questions about whose
-                        voices are represented online.
-                    </p>
-                </div>
-
-                <div class="culture-card">
-                    <h3>Digital Culture</h3>
-                    <p>
-                        Social media, online communities and
-                        digital content shape how people
-                        express themselves and interact.
-                    </p>
-                </div>
-
-                <div class="culture-card">
-                    <h3>Culture & Gender</h3>
-                    <p>
-                        Cultural expectations can influence
-                        how people access, participate in
-                        and are represented through technology.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="culture-reflection">
-            <p class="culture-label">PERSONAL REFLECTION</p>
-
-            <p>
-                My own cultural experiences influence how I
-                communicate, learn and relate to others.
-                This section reflects on the connection between
-                those experiences and the digital world.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-
-<section id="society" class="society-section">
-    <div class="society-container">
-
-        <p class="section-label">05 / SOCIETY & TECHNOLOGY</p>
-
-        <h2>Technology and the society we live in.</h2>
-
-        <p class="society-intro">
-            Technology is part of how people learn, communicate,
-            work and access services. Its impact goes beyond
-            convenience: it also raises questions about access,
-            trust, inclusion and responsibility.
-        </p>
-
-        <div class="society-feature">
-
-            <div class="society-feature-text">
-                <p class="society-label">DIGITAL SOCIETY</p>
-
-                <h3>Technology should serve people.</h3>
-
-                <p>
-                    Digital solutions can make services more
-                    accessible and help people manage everyday
-                    tasks. Their value depends on whether they
-                    are reliable, understandable and designed
-                    around the people who use them.
-                </p>
-            </div>
-
-            <div class="society-topics">
-
-                <div class="society-card">
-                    <h3>Digital Inclusion</h3>
-                    <p>
-                        Access to devices, connectivity,
-                        affordability and digital skills
-                        influence who benefits from technology.
-                    </p>
-                </div>
-
-                <div class="society-card">
-                    <h3>Trust & Security</h3>
-                    <p>
-                        People need confidence that their
-                        information, transactions and digital
-                        interactions are handled responsibly.
-                    </p>
-                </div>
-
-                <div class="society-card">
-                    <h3>Everyday Services</h3>
-                    <p>
-                        Digital systems can support services
-                        such as transport, education and
-                        financial transactions.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="society-project">
-
-            <p class="society-label">CONNECTED TO MY WORK</p>
-
-            <h3>Smart Matatu System</h3>
-
-            <p>
-                My Smart Matatu prototype explores how transaction
-                records and fare verification could support
-                accountability in public transport. It is one
-                example of applying technology to a practical
-                challenge affecting everyday services.
-            </p>
-
-            <a href="#innovation" class="society-link">
-                Explore the project →
-            </a>
-
-        </div>
-
-    </div>
-</section>
-
-
-<section id="contact" class="contact-section">
-    <div class="contact-container">
-
-        <p class="section-label">06 / CONNECT</p>
-
-        <h2>Let's connect.</h2>
-
-        <p class="contact-intro">
-            Find me across my professional, creative and
-            personal platforms.
-        </p>
-
-        <div class="contact-grid">
-
             
-            <a href="https://www.facebook.com/profile.php?id=100091281077954"
-               class="contact-card"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <span class="contact-number">01</span>
-                <h3>Facebook</h3>
-                <p>Community, updates and everyday moments.</p>
-                <span class="contact-link">Visit profile ↗</span>
-            </a>
-
-            
-            <a href="https://www.linkedin.com/in/ouma-brolin-a959bb301"
-               class="contact-card"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <span class="contact-number">02</span>
-                <h3>LinkedIn</h3>
-                <p>Professional connections and opportunities.</p>
-                <span class="contact-link">Connect ↗</span>
-            </a>
-
-            
-            <a href="https://www.instagram.com/brolin_leighton/"
-               class="contact-card"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <span class="contact-number">03</span>
-                <h3>Instagram</h3>
-                <p>Photos, videos and everyday experiences.</p>
-                <span class="contact-link">View profile ↗</span>
-            </a>
-
-            
-            <a href="https://www.tiktok.com/@brolinleighton"
-               class="contact-card"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <span class="contact-number">04</span>
-                <h3>TikTok</h3>
-                <p>Creative content and real-life conversations.</p>
-                <span class="contact-link">Watch content ↗</span>
-            </a>
-
-            
-            <a href="https://github.com/Ratty254/SMART-MATATU-SYS"
-               class="contact-card"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <span class="contact-number">05</span>
-                <h3>GitHub</h3>
-                <p>Source code, development and Smart Matatu project.</p>
-                <span class="contact-link">Explore repository ↗</span>
-            </a>
-
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-8">
+                <!-- Video Player -->
+                <div class="bg-darkBg rounded-xl border border-slate-800 p-6 shadow-xl">
+                    <h3 class="font-display text-xl font-bold text-white mb-2">20-Minute Innovation Video</h3>
+                    <p class="text-xs text-slate-400 mb-4">Role-Based Access Control (RBAC), UI/UX Control Design &amp; Digital Revenue Verification</p>
+                    <video controls class="w-full rounded border border-slate-800 outline-none bg-black">
+                        <source src="public/videos/smart-matatu-innovation.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                
+                <!-- Presentations & Abstracts Previews -->
+                <div class="space-y-6">
+                    <div class="bg-darkBg rounded-xl border border-slate-800 p-4 shadow-xl h-[280px] flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-bold text-white">Smart Matatu Innovation Presentation</h3>
+                            <a href="public/presentations/Smart_Matatu_Innovation_Presentation.pdf" target="_blank" class="text-xs text-secondary hover:underline">Full Screen</a>
+                        </div>
+                        <object data="public/presentations/Smart_Matatu_Innovation_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                    </div>
+                    
+                    <div class="bg-darkBg rounded-xl border border-slate-800 p-4 shadow-xl h-[280px] flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-bold text-white">Trilingual Abstracts (English, Kiswahili, Dholuo)</h3>
+                            <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline">Full Screen</a>
+                        </div>
+                        <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
+    <!-- Section 3: Culture & Modern Society -->
+    <section id="culture-society" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">
+            III. African Culture, Gender &amp; Society
+        </h2>
+        
+        <!-- African Culture Block -->
+        <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl mb-10">
+            <h3 class="font-display text-2xl font-bold text-white mb-4">Riwruok (Communal Stewardship) &amp; Gender Awareness in IT</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1">
+                    <h4 class="text-sm font-bold text-slate-300 mb-2">20-Minute Video</h4>
+                    <video controls class="w-full rounded border border-slate-800 outline-none bg-black h-48">
+                        <source src="public/videos/culture-video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="h-56 flex flex-col">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="text-sm font-bold text-slate-300">Trilingual Abstracts</h4>
+                        <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline">Open</a>
+                    </div>
+                    <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                </div>
+                <div class="h-56 flex flex-col">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="text-sm font-bold text-slate-300">Specialization Presentation</h4>
+                        <a href="public/presentations/African_Culture_IT_Presentation.pdf" target="_blank" class="text-xs text-secondary hover:underline">Open</a>
+                    </div>
+                    <object data="public/presentations/African_Culture_IT_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                </div>
+            </div>
+        </div>
 
-<footer class="site-footer">
+        <!-- Modern Society Challenge Block -->
+        <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl mb-10">
+            <h3 class="font-display text-2xl font-bold text-white mb-4">Modern Society Challenges: Urban Waste Management &amp; Digital Inclusion</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="text-sm font-bold text-slate-300 mb-2">20-Minute Video</h4>
+                    <video controls class="w-full rounded border border-slate-800 outline-none bg-black h-[250px]">
+                        <source src="public/videos/society-challenge-video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="h-[280px] flex flex-col">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="text-sm font-bold text-slate-300">Trilingual Abstracts</h4>
+                        <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline">Full Screen</a>
+                    </div>
+                    <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                </div>
+            </div>
+        </div>
 
-    <p><strong>BROLIN OUMA.</strong></p>
+        <!-- Photographic Essay Preview -->
+        <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl flex flex-col h-[700px]">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-display text-xl font-bold text-white">
+                    <i class="fa-solid fa-camera text-secondary mr-2"></i> Photographic Essay: Urban Mobility &amp; Digital Accountability
+                </h3>
+                <a href="public/essays/Photographic_Essay.pdf" target="_blank" class="text-sm bg-secondary text-darkBg font-bold px-4 py-2 rounded hover:bg-emerald-400 transition">View Full Screen</a>
+            </div>
+            <object data="public/essays/Photographic_Essay.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                <div class="flex flex-col items-center justify-center h-full text-center p-6">
+                    <p class="text-slate-400 mb-2">Upload <code class="text-secondary">Photographic_Essay.pdf</code> to <code class="text-slate-300">public/essays/</code> to preview inline.</p>
+                    <a href="public/essays/Photographic_Essay.pdf" class="text-secondary hover:underline font-bold">Download Photographic Essay</a>
+                </div>
+            </object>
+        </div>
+    </section>
 
-    <p>Information Technology | DeKUT</p>
+    <!-- Section 4: Professional Online Presence -->
+    <section id="socials" class="py-16 bg-primary border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-3xl font-bold text-white mb-4">IV. Professional Online Presence</h2>
+            <p class="text-slate-400 mb-10">Evidence of professionally relevant digital footprint across five platforms.</p>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="https://www.linkedin.com/in/ouma-brolin-a959bb301?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-linkedin text-3xl text-[#0077b5] mr-3"></i>
+                    <span class="font-bold text-white">LinkedIn</span>
+                </a>
+                <a href="https://github.com/Ratty254/" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-github text-3xl text-white mr-3"></i>
+                    <span class="font-bold text-white">GitHub</span>
+                </a>
+                <a href="https://www.fb.com/l/6lp1kJRRR" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-facebook text-3xl text-[#1877F2] mr-3"></i>
+                    <span class="font-bold text-white">Facebook</span>
+                </a>
+                <a href="https://www.tiktok.com/@brolinleighton" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-tiktok text-3xl text-white mr-3"></i>
+                    <span class="font-bold text-white">TikTok</span>
+                </a>
+                <a href="https://www.instagram.com/brolin_leighton?dmpr=MXRxbjAybXduNmZo&utm_source=ig_contact_invite" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-instagram text-3xl text-[#E4405F] mr-3"></i>
+                    <span class="font-bold text-white">Instagram</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
-    <p>© 2026 Brolin Ouma. All rights reserved.</p>
+    <footer class="bg-darkBg py-8 text-center border-t border-slate-800">
+        <p class="text-slate-500 text-sm">Capstone Project Documentation. All deliverables prepared by Ouma Brolin (C025-01-0681/2023) — DeKUT.</p>
+    </footer>
 
-</footer>
+    <!-- Script for Instant Profile Picture Preview & Local Persistence -->
+    <script>
+        const avatarInput = document.getElementById('avatar-upload');
+        const avatarImg = document.getElementById('profile-avatar');
+
+        // Restore saved profile picture if previously selected in this browser
+        const savedAvatar = localStorage.getItem('ouma_brolin_avatar');
+        if (savedAvatar) {
+            avatarImg.src = savedAvatar;
+        }
+
+        avatarInput.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                avatarImg.src = event.target.result;
+                try {
+                    localStorage.setItem('ouma_brolin_avatar', event.target.result);
+                } catch (err) {
+                    console.warn('Image too large for localStorage persistence, displaying for current session.');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>
