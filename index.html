@@ -1,233 +1,393 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OUMA BROLIN. | Capstone Portfolio</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUMA BROLIN | Capstone Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#161b22',     /* Deep Charcoal Surface */
+                        secondary: '#10b981',   /* Emerald Accent */
+                        accentGold: '#f59e0b',  /* Warm Amber Highlight */
+                        darkBg: '#0d1117'       /* Obsidian Canvas */
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
+<body class="bg-darkBg text-slate-300 font-sans antialiased">
 
-  <!-- Top Navigation Header -->
-  <header class="navbar">
-    <div class="navbar-container">
-      <a href="#profile" class="brand-logo">OUMA BROLIN.</a>
-
-      <ul class="nav-menu">
-        <li><a href="#profile">Profile</a></li>
-        <li><a href="#resumes" class="active">Resumes &amp; Bio</a></li>
-        <li><a href="#innovation">Innovation</a></li>
-        <li><a href="#culture">Culture &amp; Society</a></li>
-        <li><a href="#connect">Connect</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <main class="main-container">
-
-    <!-- Profile Section -->
-    <section id="profile">
-      <div class="profile-card">
-        <div class="profile-info">
-          <span class="profile-badge">Dedan Kimathi University of Technology (DeKUT) • BSc. Information Technology</span>
-          <h1>Ouma Brolin</h1>
-          <p class="profile-meta">Nyeri, Kenya &nbsp;|&nbsp; +254 713 956 256 &nbsp;|&nbsp; brolinleyton85@gmail.com &nbsp;|&nbsp; Reg. No: C025-01-0651</p>
-          <p class="profile-bio">
-            Enthusiastic Information Technology student with hands-on experience in IT support, web design, and computer networking, with a growing interest in how technology, digital marketing, and content creation converge to shape modern communication.
-          </p>
-        </div>
-        <div class="profile-actions">
-          <a href="#resumes" class="btn-green">View Resumes</a>
-          <a href="#connect" class="btn-outline">Get in Touch</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resumes Section (Exact 3-Column Card Layout from Screenshot) -->
-    <section id="resumes">
-      <div class="resumes-grid">
-
-        <!-- Card 1: English Resume -->
-        <div class="resume-card">
-          <div class="resume-card-top">
-            <div class="resume-title-wrap">
-              <svg class="pdf-icon" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#DC2626"/>
-                <text x="12" y="15" text-anchor="middle" fill="#FFFFFF" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PDF</text>
-              </svg>
-              <span class="resume-card-title">English Resume</span>
+    <!-- Navigation -->
+    <nav class="bg-primary/95 backdrop-blur border-b border-slate-800 fixed w-full z-20 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-display text-white font-bold text-xl tracking-wider">
+                    OUMA BROLIN<span class="text-secondary">.</span>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="#profile" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Profile</a>
+                    <a href="#resumes" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Resumes &amp; Bio</a>
+                    <a href="#innovation" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Innovation</a>
+                    <a href="#culture-society" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Culture &amp; Society</a>
+                    <a href="#socials" class="hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition">Online Presence</a>
+                </div>
             </div>
-            <button type="button" class="btn-fullscreen" onclick="openFullScreen('english', 'English Resume — Ouma Brolin')">Full Screen</button>
-          </div>
-          <div class="pdf-embed-wrapper">
-            <iframe id="iframe-english" class="pdf-embed-frame" src="ouma_brolin_cv_english.pdf" title="English Resume"></iframe>
-          </div>
         </div>
+    </nav>
 
-        <!-- Card 2: Kiswahili Resume -->
-        <div class="resume-card">
-          <div class="resume-card-top">
-            <div class="resume-title-wrap">
-              <svg class="pdf-icon" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#DC2626"/>
-                <text x="12" y="15" text-anchor="middle" fill="#FFFFFF" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PDF</text>
-              </svg>
-              <span class="resume-card-title">Kiswahili Resume</span>
+    <!-- Header Section with Editable Profile Picture -->
+    <section id="profile" class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-slate-800">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+            <div class="md:w-2/3 text-center md:text-left">
+                <span class="inline-block text-xs font-semibold uppercase tracking-widest text-secondary bg-emerald-950/70 border border-emerald-800/60 px-3 py-1 rounded-full mb-4">
+                    Dedan Kimathi University of Technology • Reg. No: <C025-01-0681/2023>
+                </span>
+                <h1 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4 leading-tight">
+                    IGS 4202: Capstone <span class="text-secondary">Portfolio</span>
+                </h1>
+                <p class="text-lg text-slate-400 mb-5 leading-relaxed">
+                    BSc Information Technology, Dedan Kimathi University of Technology. This multimedia self-portrait encompasses an autobiographical assessment, technical innovation in public transit accountability (<span class="text-white font-semibold">Smart Matatu Fare Collection &amp; Revenue Verification System</span>), and comprehensive analyses of African culture (<span class="text-white font-semibold">Riwruok</span> &amp; Gender Awareness) and modern societal challenges.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-slate-400">
+                    <span><i class="fa-solid fa-location-dot text-secondary mr-1.5"></i> Nyeri, Kenya</span>
+                    <span><i class="fa-solid fa-phone text-secondary mr-1.5"></i> +254 713 956 256</span>
+                    <span><i class="fa-solid fa-envelope text-secondary mr-1.5"></i> brolinleighton651@gmail.com</span>
+                </div>
             </div>
-            <button type="button" class="btn-fullscreen" onclick="openFullScreen('kiswahili', 'Kiswahili Resume — Ouma Brolin')">Full Screen</button>
-          </div>
-          <div class="pdf-embed-wrapper">
-            <iframe id="iframe-kiswahili" class="pdf-embed-frame" src="ouma_brolin_cv_kiswahili.pdf" title="Kiswahili Resume"></iframe>
-          </div>
-        </div>
 
-        <!-- Card 3: Indigenous Resume (Dholuo) -->
-        <div class="resume-card">
-          <div class="resume-card-top">
-            <div class="resume-title-wrap">
-              <svg class="pdf-icon" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#DC2626"/>
-                <text x="12" y="15" text-anchor="middle" fill="#FFFFFF" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PDF</text>
-              </svg>
-              <span class="resume-card-title">Indigenous Resume</span>
+            <!-- Interactive Profile Picture Uploader / Switcher -->
+            <div class="md:w-1/3 flex flex-col items-center">
+                <div class="relative group">
+                    <div class="w-48 h-48 rounded-full p-1 bg-gradient-to-tr from-secondary to-accentGold shadow-2xl">
+                        <img id="profile-avatar"
+                             src="public/images/profile.jpg"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23161b22%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2264%22 font-weight=%22bold%22 fill=%22%2310b981%22>OB</text></svg>';"
+                             alt="Ouma Brolin Profile Photo"
+                             class="w-full h-full object-cover rounded-full bg-primary">
+                    </div>
+
+                    <label for="avatar-upload"
+                           class="absolute bottom-2 right-2 bg-secondary hover:bg-emerald-400 text-darkBg font-bold w-10 h-10 rounded-full flex items-center justify-center shadow-lg cursor-pointer transition"
+                           title="Change Profile Picture">
+                        <i class="fa-solid fa-camera"></i>
+                    </label>
+                    <input type="file" id="avatar-upload" accept="image/*" class="hidden">
+                </div>
+
+                <div class="mt-3 text-center">
+                    <p class="font-display text-white font-bold text-lg">Ouma Brolin</p>
+                    <label for="avatar-upload" class="text-xs text-secondary hover:underline cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square mr-1"></i> Change Profile Photo
+                    </label>
+                </div>
             </div>
-            <button type="button" class="btn-fullscreen" onclick="openFullScreen('dholuo', 'Indigenous Resume (Dholuo) — Ouma Brolin')">Full Screen</button>
-          </div>
-          <div class="pdf-embed-wrapper">
-            <iframe id="iframe-dholuo" class="pdf-embed-frame" src="ouma_brolin_cv_dholuo.pdf" title="Indigenous Resume"></iframe>
-          </div>
         </div>
-
-      </div>
-
-      <!-- Autobiographical Essay & Presentation Overview -->
-      <div class="two-col-grid" style="margin-top: 2rem;">
-        <div class="clean-card">
-          <h3>Autobiographical Essay (26 Pages)</h3>
-          <p style="font-size:0.88rem; color:var(--text-secondary);">
-            <em>“From Lakeside Horizons to Digital Systems: A Journey in Information Technology, Critical Inquiry, and Purposeful Communication.”</em>
-          </p>
-          <ul class="chapter-list">
-            <li><span>Chapter 1: Foundations &amp; Cultural Identity</span><span>pp. 1–5</span></li>
-            <li><span>Chapter 2: Academic Growth at Onjiko High School</span><span>pp. 6–10</span></li>
-            <li><span>Chapter 3: Information Technology Training at DeKUT</span><span>pp. 11–16</span></li>
-            <li><span>Chapter 4: Smart Matatu Fare &amp; Waste Management Systems</span><span>pp. 17–21</span></li>
-            <li><span>Chapter 5: Digital Marketing, Content &amp; Career Vision</span><span>pp. 22–26</span></li>
-          </ul>
-        </div>
-
-        <div class="clean-card">
-          <h3>Academic Systems &amp; Certifications</h3>
-          <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:0.75rem;">
-            Core technical milestones completed during undergraduate studies at Dedan Kimathi University of Technology:
-          </p>
-          <ul class="chapter-list">
-            <li><span><strong>Smart Matatu Fare Collection System</strong> — RBAC &amp; UI/UX Control Design</span><span>DeKUT</span></li>
-            <li><span><strong>Waste Management System</strong> — 4-Member Team (HTML &amp; CSS)</span><span>DeKUT</span></li>
-            <li><span><strong>Cisco Network Basics</strong> — Networking Certification</span><span>Certified</span></li>
-            <li><span><strong>Operating Systems Basics</strong> — Systems Administration</span><span>Certified</span></li>
-            <li><span><strong>Basic Linux Commands and Essentials</strong> — Linux CLI</span><span>Certified</span></li>
-          </ul>
-        </div>
-      </div>
     </section>
 
-    <!-- Innovation Section -->
-    <section id="innovation">
-      <div class="section-header">
-        <h2>Innovation &amp; Thematic Video Seminars</h2>
-        <p>20-minute seminar presentations with trilingual abstracts in English, Kiswahili, and Dholuo</p>
-      </div>
+    <!-- Section 1: Resumes & Autobiography -->
+    <section id="resumes" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">
+            I. Professional Identity &amp; Autobiography
+        </h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+            <!-- English Resume Preview -->
+            <div class="bg-primary p-4 rounded-xl border border-slate-800 flex flex-col h-[500px] shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-file-pdf text-rose-400 mr-2"></i> English Resume</h3>
+                    <a href="ouma_brolin_cv_english.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-secondary hover:text-darkBg font-semibold text-white px-3 py-1 rounded transition">Full Screen</a>
+                </div>
+                <object data="ouma_brolin_cv_english.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full p-4 text-center">
+                        <i class="fa-solid fa-file-pdf text-4xl text-slate-600 mb-2"></i>
+                        <p class="text-sm text-slate-400">Preview not supported.</p>
+                        <a href="ouma_brolin_cv_english.pdf" class="mt-2 text-secondary hover:underline text-sm font-bold">Open Document</a>
+                    </div>
+                </object>
+            </div>
 
-      <div class="three-col-grid" id="culture">
-        <div class="clean-card">
-          <h3>1. Invention &amp; Innovation in IT</h3>
-          <p style="font-size:0.82rem; color:var(--accent-green); font-weight:600;">Smart Matatu Fare Collection &amp; Revenue Verification</p>
-          <div class="lang-pills">
-            <button type="button" class="lang-pill active" onclick="setAbstract(1, 'en', this)">English</button>
-            <button type="button" class="lang-pill" onclick="setAbstract(1, 'sw', this)">Kiswahili</button>
-            <button type="button" class="lang-pill" onclick="setAbstract(1, 'luo', this)">Dholuo</button>
-          </div>
-          <p id="sem-text-1" style="font-size:0.88rem; color:var(--text-secondary);"></p>
+            <!-- Kiswahili Resume Preview -->
+            <div class="bg-primary p-4 rounded-xl border border-slate-800 flex flex-col h-[500px] shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-file-pdf text-rose-400 mr-2"></i> Kiswahili Resume</h3>
+                    <a href="ouma_brolin_cv_kiswahili.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-secondary hover:text-darkBg font-semibold text-white px-3 py-1 rounded transition">Full Screen</a>
+                </div>
+                <object data="ouma_brolin_cv_kiswahili.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full p-4 text-center">
+                        <i class="fa-solid fa-file-pdf text-4xl text-slate-600 mb-2"></i>
+                        <p class="text-sm text-slate-400">Preview not supported.</p>
+                        <a href="ouma_brolin_cv_kiswahili.pdf" class="mt-2 text-secondary hover:underline text-sm font-bold">Open Document</a>
+                    </div>
+                </object>
+            </div>
+
+            <!-- Indigenous Resume Preview (Dholuo) -->
+            <div class="bg-primary p-4 rounded-xl border border-slate-800 flex flex-col h-[500px] shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-file-pdf text-rose-400 mr-2"></i> Dholuo Resume</h3>
+                    <a href="ouma_brolin_cv_dholuo.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-secondary hover:text-darkBg font-semibold text-white px-3 py-1 rounded transition">Full Screen</a>
+                </div>
+                <object data="ouma_brolin_cv_dholuo.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full p-4 text-center">
+                        <i class="fa-solid fa-file-pdf text-4xl text-slate-600 mb-2"></i>
+                        <p class="text-sm text-slate-400">Preview not supported.</p>
+                        <a href="ouma_brolin_cv_dholuo.pdf" class="mt-2 text-secondary hover:underline text-sm font-bold">Open Document</a>
+                    </div>
+                </object>
+            </div>
         </div>
 
-        <div class="clean-card">
-          <h3>2. African Culture &amp; Gender Awareness</h3>
-          <p style="font-size:0.82rem; color:var(--accent-green); font-weight:600;">Communal Stewardship (Riwruok) &amp; Inclusive Tech</p>
-          <div class="lang-pills">
-            <button type="button" class="lang-pill active" onclick="setAbstract(2, 'en', this)">English</button>
-            <button type="button" class="lang-pill" onclick="setAbstract(2, 'sw', this)">Kiswahili</button>
-            <button type="button" class="lang-pill" onclick="setAbstract(2, 'luo', this)">Dholuo</button>
-          </div>
-          <p id="sem-text-2" style="font-size:0.88rem; color:var(--text-secondary);"></p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <!-- Essay Preview -->
+            <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl flex flex-col h-[600px]">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-display text-xl font-bold text-white">Autobiographical Essay (20–30 Pages)</h3>
+                    <a href="public/essays/Ouma_Brolin_Autobiography.pdf" target="_blank" class="text-sm bg-secondary text-darkBg font-bold px-3 py-1 rounded hover:bg-emerald-400 transition">View Full PDF</a>
+                </div>
+                <object data="public/essays/Ouma_Brolin_Autobiography.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full text-center p-6">
+                        <p class="text-slate-400 mb-2">Upload <code class="text-secondary">Ouma_Brolin_Autobiography.pdf</code> to <code class="text-slate-300">public/essays/</code> to preview inline.</p>
+                        <a href="public/essays/Ouma_Brolin_Autobiography.pdf" class="text-secondary hover:underline font-bold">Open Essay</a>
+                    </div>
+                </object>
+            </div>
+            
+            <!-- Presentation Preview -->
+            <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl flex flex-col h-[600px]">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-display text-xl font-bold text-white">Autobiography Presentation</h3>
+                    <a href="public/presentations/Autobiography_Presentation.pdf" target="_blank" class="text-sm bg-secondary text-darkBg font-bold px-3 py-1 rounded hover:bg-emerald-400 transition">View Full PDF</a>
+                </div>
+                <object data="public/presentations/Autobiography_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                    <div class="flex flex-col items-center justify-center h-full text-center p-6">
+                        <p class="text-slate-400 mb-2">Upload <code class="text-secondary">Autobiography_Presentation.pdf</code> to <code class="text-slate-300">public/presentations/</code> to preview inline.</p>
+                        <a href="public/presentations/Autobiography_Presentation.pdf" class="text-secondary hover:underline font-bold">Open Slides</a>
+                    </div>
+                </object>
+            </div>
         </div>
-
-        <div class="clean-card">
-          <h3>3. Modern Societal Challenges</h3>
-          <p style="font-size:0.82rem; color:var(--accent-green); font-weight:600;">Urban Waste Tracking &amp; Youth Digital Skills</p>
-          <div class="lang-pills">
-            <button type="button" class="lang-pill active" onclick="setAbstract(3, 'en', this)">English</button>
-            <button type="button" class="lang-pill" onclick="setAbstract(3, 'sw', this)">Kiswahili</button>
-            <button type="button" class="lang-pill" onclick="setAbstract(3, 'luo', this)">Dholuo</button>
-          </div>
-          <p id="sem-text-3" style="font-size:0.88rem; color:var(--text-secondary);"></p>
-        </div>
-      </div>
     </section>
 
-    <!-- Connect Section (5 Online Accounts) -->
-    <section id="connect">
-      <div class="section-header">
-        <h2>Connect &amp; Online Presence</h2>
-        <p>Verified professional accounts supporting IT, digital marketing, and content creation</p>
-      </div>
-
-      <div class="connect-grid">
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="connect-card">
-          <div class="connect-platform">LinkedIn</div>
-          <div class="connect-handle">linkedin.com/in/ouma-brolin</div>
-          <div class="connect-desc">Academic credentials, CV archive, and IT career network.</div>
-        </a>
-        <a href="https://medium.com" target="_blank" rel="noopener" class="connect-card">
-          <div class="connect-platform">Technical Blog</div>
-          <div class="connect-handle">oumabrolin-it.medium.com</div>
-          <div class="connect-desc">Articles on web design, networking, and digital communication.</div>
-        </a>
-        <a href="https://www.youtube.com" target="_blank" rel="noopener" class="connect-card">
-          <div class="connect-platform">YouTube Vlog</div>
-          <div class="connect-handle">@OumaBrolinTech</div>
-          <div class="connect-desc">20-minute Capstone seminar presentations and project walkthroughs.</div>
-        </a>
-        <a href="https://x.com" target="_blank" rel="noopener" class="connect-card">
-          <div class="connect-platform">X (Twitter)</div>
-          <div class="connect-handle">@OumaBrolin_KE</div>
-          <div class="connect-desc">Kenyan ICT innovation threads and digital community engagement.</div>
-        </a>
-        <a href="https://wa.me/254713956256" target="_blank" rel="noopener" class="connect-card">
-          <div class="connect-platform">WhatsApp Business</div>
-          <div class="connect-handle">+254 713 956 256</div>
-          <div class="connect-desc">Direct consultation for IT support, web design, and content.</div>
-        </a>
-      </div>
+    <!-- Section 2: Invention / Innovation -->
+    <section id="innovation" class="py-16 bg-primary border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-display text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">
+                II. IT Innovation: Smart Matatu Fare &amp; Revenue System
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-8">
+                <!-- Video Player -->
+                <div class="bg-darkBg rounded-xl border border-slate-800 p-6 shadow-xl">
+                    <h3 class="font-display text-xl font-bold text-white mb-2">20-Minute Innovation Video</h3>
+                    <p class="text-xs text-slate-400 mb-4">Role-Based Access Control (RBAC), UI/UX Control Design &amp; Digital Revenue Verification</p>
+                    <video controls class="w-full rounded border border-slate-800 outline-none bg-black">
+                        <source src="public/videos/smart-matatu-innovation.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                
+                <!-- Presentations & Abstracts Previews -->
+                <div class="space-y-6">
+                    <div class="bg-darkBg rounded-xl border border-slate-800 p-4 shadow-xl h-[280px] flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-bold text-white">Smart Matatu Innovation Presentation</h3>
+                            <a href="public/presentations/Smart_Matatu_Innovation_Presentation.pdf" target="_blank" class="text-xs text-secondary hover:underline">Full Screen</a>
+                        </div>
+                        <object data="public/presentations/Smart_Matatu_Innovation_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                    </div>
+                    
+                    <div class="bg-darkBg rounded-xl border border-slate-800 p-4 shadow-xl h-[280px] flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-bold text-white">Trilingual Abstracts (English, Kiswahili, Dholuo)</h3>
+                            <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline">Full Screen</a>
+                        </div>
+                        <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-  </main>
+    <!-- Section 3: Culture & Modern Society -->
+    <section id="culture-society" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">
+            III. African Culture, Gender &amp; Society
+        </h2>
+        
+        <!-- African Culture Block -->
+        <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl mb-10">
+            <h3 class="font-display text-2xl font-bold text-white mb-4">Riwruok (Communal Stewardship) &amp; Gender Awareness in IT</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1">
+                    <h4 class="text-sm font-bold text-slate-300 mb-2">20-Minute Video</h4>
+                    <video controls class="w-full rounded border border-slate-800 outline-none bg-black h-48">
+                        <source src="public/videos/culture-video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="h-56 flex flex-col">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="text-sm font-bold text-slate-300">Trilingual Abstracts</h4>
+                        <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline">Open</a>
+                    </div>
+                    <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                </div>
+                <div class="h-56 flex flex-col">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="text-sm font-bold text-slate-300">Specialization Presentation</h4>
+                        <a href="public/presentations/African_Culture_IT_Presentation.pdf" target="_blank" class="text-xs text-secondary hover:underline">Open</a>
+                    </div>
+                    <object data="public/presentations/African_Culture_IT_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                </div>
+            </div>
+        </div>
 
-  <!-- Full Screen PDF Modal -->
-  <div class="fs-modal" id="fs-modal" role="dialog" aria-modal="true" aria-labelledby="fs-title">
-    <div class="fs-modal-box">
-      <div class="fs-modal-header">
-        <span id="fs-title" style="font-weight:600; font-size:0.95rem;">Resume Preview</span>
-        <button type="button" class="fs-modal-close" onclick="closeFullScreen()">Close ✕</button>
-      </div>
-      <iframe id="fs-iframe" class="fs-modal-iframe" src="" title="Full Screen Resume"></iframe>
-    </div>
-  </div>
+        <!-- Modern Society Challenge Block -->
+        <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl mb-10">
+            <h3 class="font-display text-2xl font-bold text-white mb-4">Modern Society Challenges: Urban Waste Management &amp; Digital Inclusion</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="text-sm font-bold text-slate-300 mb-2">20-Minute Video</h4>
+                    <video controls class="w-full rounded border border-slate-800 outline-none bg-black h-[250px]">
+                        <source src="public/videos/society-challenge-video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="h-[280px] flex flex-col">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="text-sm font-bold text-slate-300">Trilingual Abstracts</h4>
+                        <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline">Full Screen</a>
+                    </div>
+                    <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950"></object>
+                </div>
+            </div>
+        </div>
 
-  <footer>
-    © 2026 OUMA BROLIN (C025-01-0651) • Dedan Kimathi University of Technology
-  </footer>
+        <!-- Photographic Essay Preview -->
+        <div class="bg-primary rounded-xl border border-slate-800 p-6 shadow-xl flex flex-col h-[700px]">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-display text-xl font-bold text-white">
+                    <i class="fa-solid fa-camera text-secondary mr-2"></i> Photographic Essay: Urban Mobility &amp; Digital Accountability
+                </h3>
+                <a href="public/essays/Photographic_Essay.pdf" target="_blank" class="text-sm bg-secondary text-darkBg font-bold px-4 py-2 rounded hover:bg-emerald-400 transition">View Full Screen</a>
+            </div>
+            <object data="public/essays/Photographic_Essay.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-950 border border-slate-800">
+                <div class="flex flex-col items-center justify-center h-full text-center p-6">
+                    <p class="text-slate-400 mb-2">Upload <code class="text-secondary">Photographic_Essay.pdf</code> to <code class="text-slate-300">public/essays/</code> to preview inline.</p>
+                    <a href="public/essays/Photographic_Essay.pdf" class="text-secondary hover:underline font-bold">Download Photographic Essay</a>
+                </div>
+            </object>
+        </div>
+    </section>
 
-  <script src="script.js"></script>
+    <!-- Section 4: Professional Online Presence -->
+    <section id="socials" class="py-16 bg-primary border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-3xl font-bold text-white mb-4">IV. Professional Online Presence</h2>
+            <p class="text-slate-400 mb-10">Evidence of professionally relevant digital footprint across five platforms.</p>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="https://www.linkedin.com/in/ouma-brolin-a959bb301?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-linkedin text-3xl text-[#0077b5] mr-3"></i>
+                    <span class="font-bold text-white">LinkedIn</span>
+                </a>
+                <a href="https://github.com/Ratty254/" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-github text-3xl text-white mr-3"></i>
+                    <span class="font-bold text-white">GitHub</span>
+                </a>
+                <a href="https://www.fb.com/l/6lp1kJRRR" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-facebook text-3xl text-[#1877F2] mr-3"></i>
+                    <span class="font-bold text-white">Facebook</span>
+                </a>
+                <a href="https://www.tiktok.com/@brolinleighton" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-tiktok text-3xl text-white mr-3"></i>
+                    <span class="font-bold text-white">TikTok</span>
+                </a>
+                <a href="https://www.instagram.com/brolin_leighton?dmpr=MXRxbjAybXduNmZo&utm_source=ig_contact_invite" target="_blank" rel="noopener noreferrer" class="flex items-center bg-darkBg border border-slate-800 px-6 py-4 rounded-lg hover:border-secondary transition">
+                    <i class="fa-brands fa-instagram text-3xl text-[#E4405F] mr-3"></i>
+                    <span class="font-bold text-white">Instagram</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-darkBg py-8 text-center border-t border-slate-800">
+        <p class="text-slate-500 text-sm">Capstone Project Documentation. All deliverables prepared by Ouma Brolin (C025-01-0681/2023) — DeKUT.</p>
+    </footer>
+
+    <!-- Script for Instant Profile Picture Preview & Local Persistence -->
+    <script>
+        const avatarInput = document.getElementById('avatar-upload');
+        const avatarImg = document.getElementById('profile-avatar');
+
+        // Restore saved profile picture if previously selected in this browser
+        const savedAvatar = localStorage.getItem('ouma_brolin_avatar');
+        if (savedAvatar) {
+            avatarImg.src = savedAvatar;
+        }
+
+        avatarInput.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                avatarImg.src = event.target.result;
+                try {
+                    localStorage.setItem('ouma_brolin_avatar', event.target.result);
+                } catch (err) {
+                    console.warn('Image too large for localStorage persistence, displaying for current session.');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
 </body>
 </html>
